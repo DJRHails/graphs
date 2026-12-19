@@ -101,9 +101,11 @@ treatment below; the ✗ is the mistake the rule prevents.
 - **Never caption statistics machinery.** Draw whiskers and `ci_fill` bands;
   "95% Wilson CI" / "bootstrap CI band" never appears in figure text.
   ✗ footnote "Whiskers: 95% Wilson CI on the total rate".
-- **Source = `Source: <dataset> (N=…); <script>`** — dataset named by entity,
-  its computed N attached, generating script last. ✗ a bare
-  `crossfire_correlates.py`. → [Headline conventions](#headline-conventions)
+- **Source = `Source: <dataset> (N=…)`** — dataset named by entity, its
+  computed N attached, and no script name: the reader can't open a `.py`
+  file, and the figure sits beside its script anyway. ✗
+  `Source: SWE-bench (N=24); crossfire_correlates.py`.
+  → [Headline conventions](#headline-conventions)
 - **Size with `subplots("daily"|"manuscript"|"wide")`, never `figsize=`.** Fixed widths keep
   a set consistent; ad-hoc widths make a gallery ragged.
   → [Default conventions](#default-visual-conventions)
@@ -350,9 +352,10 @@ The essentials:
   with every count computed ("unparseable outputs (N=0) scored wrong").
   Never: CI/whisker mechanics, epistemic status tags, project-internal
   commentary.
-- **Source: `Source: <dataset> (N=…); <script>`** — dataset named by
-  entity with its computed N attached, generating script last, `Sources:`
-  for several. Markdown links survive into SVG/PDF output.
+- **Source: `Source: <dataset> (N=…)`** — dataset named by entity with
+  its computed N attached, `Sources:` for several. Never a script or file
+  name: that is provenance for the repo, not for the reader. Markdown
+  links survive into SVG/PDF output.
 
 Read [references/headline-conventions.md](./references/headline-conventions.md)
 before writing the strings for a publishable chart — it carries the worked
