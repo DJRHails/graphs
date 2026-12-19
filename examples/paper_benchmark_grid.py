@@ -60,7 +60,7 @@ finalize(
     axes[0, 0],
     title="Does the cue's gain hold across benchmarks?",
     descriptor="pass@1 by benchmark, one row per model",
-    source="Source: Wang et al., token-cue paper, Fig. 2; paper_benchmark_grid.py",
+    source="Source: Wang et al., token-cue paper, Fig. 2",
     y_axis_right=False,
     panel_labels=True,
 )

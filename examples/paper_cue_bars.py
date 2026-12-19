@@ -91,7 +91,7 @@ finalize(
     ax,
     title="Can a token cue match RL post-training?",
     descriptor="MATH-500 pass@1",
-    source="Source: Wang et al., token-cue paper, Fig. 2 (MATH-500, N=500); paper_cue_bars.py",
+    source="Source: Wang et al., token-cue paper, Fig. 2 (MATH-500, N=500)",
 )
 
 save_chart(__file__, deck=True, formats=("png", "pdf"))

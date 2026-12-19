@@ -13,7 +13,7 @@ next question, and every fact sits on the lowest row that still serves it:
 | Title | What question does this graph answer? | The graph's question, simple and specific, in plain reader-facing language. Coined terms starred\* or rewritten away. | Takeaway claims (brittle — they rot on a re-run), new winks, second clauses, condition tags, methodology. |
 | Descriptor | What exactly is plotted? | Measured quantity + axis mapping, one sentence — or nothing, if an on-chart label already names it. | Model ids, protocol knobs, sample sizes, condition tags, CI machinery. |
 | Footnotes | What do the words mean; under what conditions? | Starred definitions first (with a concrete example), then conditions + model. | CI/whisker mechanics, epistemic status tags, project-internal commentary. |
-| Source | Where is this from? | `Source: <dataset> (N=…); <script>` | A bare filename; an unnamed dataset; a placeholder N. |
+| Source | Where is this from? | `Source: <dataset> (N=…)` | A script or file name; an unnamed dataset; a placeholder N. |
 
 Two global bans cut across every row:
 
@@ -143,24 +143,28 @@ descriptor sits far from the value axis, a bare-metric `x_axis_label()`
 - **Banned here** (worth repeating): whisker/CI explanations, epistemic
   status tags, notebook commentary addressed to the project.
 
-## Source — `Source: <dataset> (N=…); <script>`
+## Source — `Source: <dataset> (N=…)`
 
-- **Name the dataset by entity, attach its N, script last.** `Sources:`
-  when several. External citations ride along. Real settled examples:
-  - `Sources: DynaBench (n=543); DynaGuard (Hoover et al. 2025), Table 3;
-    dynabench_replication.py`
-  - `Source: SWE-bench Verified borderline patches (n=24/class);
-    fig3_auroc_separation.py. After Khullar et al. (2026), Fig 3`
-  - `Source: DynaBench dynamic-policy episodes (N=200/seed × 3 seeds);
-    dynamic_policy_divide.py`
+- **Name the dataset by entity and attach its N.** `Sources:` when
+  several. External citations ride along. Real settled examples:
+  - `Sources: DynaBench (n=543); DynaGuard (Hoover et al. 2025), Table 3`
+  - `Source: SWE-bench Verified borderline patches (n=24/class).
+    After Khullar et al. (2026), Fig 3`
+  - `Source: DynaBench dynamic-policy episodes (N=200/seed × 3 seeds)`
   - `Sources: RoganInglis/apps-control-arena (85 backdoors vs 67 clean);
-    SHADE buried-harm traces; recall_by_granularity.py`
+    SHADE buried-harm traces`
+- **No script or file names.** `; recall_by_granularity.py` tells the
+  reader nothing they can follow: a figure in a tweet, a slide or a paper
+  has no repo beside it, and in the repo the script already sits next to
+  its PNG (`save_chart` writes it there). Code provenance belongs in the
+  commit, the PR or the writeup, not in figure text.
 - **Sample sizes live here** (not in the descriptor): N is provenance.
 - **Every N is computed, never gestured at.** A `(N=??)` or a bracketed
   `[N per cell?]` is a to-do marker, not shippable figure text — look the
   number up (the script's own outputs, `.data/output/`, the writeup)
   before committing.
-- Synthetic or experimental data cites the generating file; pass via
+- Synthetic or experimental data names the experiment or simulation in
+  words ("Simulated draws (N=1,000)"), not the file that made it; pass via
   `finalize(source=...)`, or `footnotes(..., source=...)` when packing
   alongside footnote markers.
 
@@ -192,8 +196,8 @@ A real pair from the review rounds (figures/dynaguard/dynabench_f1.png):
 | Title | Outclassing the guardians | How do the guard models compare on policy-violation F1? |
 | Descriptor | DynaBench policy-violation F1\*, FAIL = violation, n=543; official DynaGuard protocol, CoT mode, temperature 0.6 | DynaBench policy-violation F1 (FAIL = violation) |
 | Footnotes | \*95% bootstrap CI over examples; unparseable outputs scored wrong | Official DynaGuard protocol, CoT mode, temperature 0.6; unparseable outputs scored wrong (N=0 for Opus 4.8). |
-| Source | Sources: DynaGuard (Hoover et al. 2025), Table 3; dynabench_replication.py | Sources: DynaBench (n=543); DynaGuard (Hoover et al. 2025), Table 3; dynabench_replication.py |
+| Source | Sources: DynaGuard (Hoover et al. 2025), Table 3; dynabench_replication.py | Sources: DynaBench (n=543); DynaGuard (Hoover et al. 2025), Table 3 |
 
 Every move is downward or out: the wink becomes the graph's question,
 protocol drops to footnotes, n drops to the source, and the CI caption
-leaves the figure.
+and the script name leave the figure.

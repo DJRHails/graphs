@@ -91,7 +91,7 @@ finalize(
     olmo,
     title="Does forcing the cue make RL training more efficient?",
     descriptor="MATH-500 pass@1 (top); cue-forced minus RL, points (bottom)",
-    source="Source: Wang et al., token-cue paper, Fig. 3; paper_training_curves.py",
+    source="Source: Wang et al., token-cue paper, Fig. 3",
     y_axis_right=False,
 )
 for ax in axes.flat:
