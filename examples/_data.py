@@ -7,6 +7,7 @@ The cache directory is gitignored — it's a build artefact, not source.
 
 from __future__ import annotations
 
+import hashlib
 import io
 from pathlib import Path
 from urllib.parse import urlparse
@@ -18,8 +19,9 @@ CACHE_DIR = Path(__file__).resolve().parent / ".data"
 def load_csv_text(url: str) -> str:
     """Return the CSV body for ``url``, fetching once and caching to disk."""
     CACHE_DIR.mkdir(exist_ok=True)
-    name = Path(urlparse(url).path).name
-    cached = CACHE_DIR / name
+    # Hash the whole URL: basenames collide, and a moved commit pin must miss.
+    digest = hashlib.sha256(url.encode()).hexdigest()[:8]
+    cached = CACHE_DIR / f"{digest}-{Path(urlparse(url).path).name}"
     if cached.exists():
         return cached.read_text(encoding="utf-8")
     with urlopen(url, timeout=30) as resp:

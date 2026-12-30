@@ -40,7 +40,6 @@ from graphs import (
 set_theme()
 
 START = date(2025, 2, 1)
-END = date(2026, 12, 20)
 
 # Weekly net approval, Trump's second term, % points; None where no dot shows.
 POLLS = [

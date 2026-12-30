@@ -16,7 +16,8 @@ Real data: Associated Press counts of the 2026 House vote by county (updated
 November 19th 2026, so fuller than the original's election-night snapshot)
 against the 2024 presidential vote, compiled by Andy Cotgreave's County Swing
 Machine, which embeds its data and state outlines in one page. Counties with no
-Democrat-v-Republican House race are blank, as in the original.
+Democrat-v-Republican House race are blank, as in the original; Connecticut,
+which reports by planning region, is a single statewide triangle.
 """
 
 import json
