@@ -133,6 +133,27 @@ CHARTS.update(
     }
 )
 
+# The Economist's own "charts of the year" for 2026, cropped by hand from the app.
+YEAR_2026_REPLICAS = [
+    "economist_accuracy",
+    "house_swing",
+    "war_deaths",
+    "presidential_approval",
+    "nvidia_deals",
+    "national_anthems",
+]
+CHARTS.update(
+    {
+        slug: {
+            "local_ref": f"_originals/{slug}.png",
+            "replica": f"{slug}.png",
+            "ref_caption": "The Economist — original, from its 2026 charts of the year",
+            "replica_caption": "Our replica using the graphs skill",
+        }
+        for slug in YEAR_2026_REPLICAS
+    }
+)
+
 DEFAULT_URL_TOP = "The Economist — original (left) vs. their redesign (right)"
 DEFAULT_URL_BOTTOM = "Our replica using the graphs skill"
 

@@ -1,0 +1,202 @@
+war,country,start_year,end_year,military_deaths,population
+First Russo-Turkish,Ottoman Empire,1828,1829,80000,29137000
+First Russo-Turkish,Russia,1828,1829,50000,54600000
+Mexican-American,Mexico,1846,1847,6000,7403000
+Mexican-American,United States of America,1846,1847,13283,20794000
+Austro-Sardinian,Austria,1848,1849,3927,36334000
+Austro-Sardinian,Italy,1848,1849,3400,4916000
+First Schleswig-Holstein,Denmark,1848,1849,3500,2296000
+First Schleswig-Holstein,Prussia,1848,1849,2500,16165000
+Roman Republic,France,1849,1849,1000,35550000
+Roman Republic,Papal States,1849,1849,1400,2999000
+Crimean,Russia,1853,1856,100000,70100000
+Crimean,Turkey,1853,1856,45000,36933000
+Crimean,France,1854,1856,95000,36230000
+Crimean,United Kingdom,1854,1856,22000,27658000
+Crimean,Italy,1855,1856,2200,5003000
+Anglo-Persian,Iran,1856,1857,1500,6300000
+First Spanish-Moroccan,Morocco,1859,1860,6000,1943000
+First Spanish-Moroccan,Spain,1859,1860,4000,15580000
+Italian Unification,Austria,1859,1859,12500,37579000
+Italian Unification,France,1859,1859,7500,36500000
+Italian Unification,Sardinia/Piedmont,1859,1859,2500,5054000
+Franco-Mexican,France,1862,1867,8000,37520000
+Franco-Mexican,Mexico,1862,1867,12000,8611000
+Lopez,Brazil,1864,1870,100000,8945000
+Lopez,Paraguay,1864,1870,200000,502000
+Second Schleswig-Holstein,Denmark,1864,1864,2933,1716000
+Second Schleswig-Holstein,Germany,1864,1864,1048,19255000
+Lopez,Argentina,1865,1870,10000,1559000
+Seven Weeks,Austria,1866,1866,28000,34482000
+Seven Weeks,Germany,1866,1866,10000,24342000
+Seven Weeks,Italy,1866,1866,4000,25200000
+Franco-Prussian,Bavaria,1870,1870,5600,4851000
+Franco-Prussian,France,1870,1871,152000,38440000
+Franco-Prussian,Germany,1870,1871,44781,31194000
+First Central American,El Salvador,1876,1876,2000,555000
+First Central American,Guatemala,1876,1876,2000,581000
+Second Russo-Turkish,Russia,1877,1878,120000,92200000
+Second Russo-Turkish,Turkey,1877,1878,165000,34323000
+War of the Pacific,Chile,1879,1883,3276,2224000
+War of the Pacific,Peru,1879,1883,9672,2735000
+Conquest of Egypt,Egypt,1882,1882,10000,5669000
+Sino-French,China,1884,1885,10000,375495000
+Sino-French,France,1884,1885,2100,38010000
+First Sino-Japanese,China,1894,1895,10000,421000000
+First Sino-Japanese,Japan,1894,1895,5000,41142000
+Greco-Turkish,Turkey,1897,1897,1400,27627000
+Spanish-American,United States of America,1898,1898,2910,73494000
+Boxer Rebellion,China,1900,1900,2000,425577000
+Sino-Russian,China,1900,1900,3758,425577000
+Russo-Japanese,Japan,1904,1905,80378,46135000
+Russo-Japanese,Russia,1904,1905,71453,141600000
+Second Spanish-Moroccan,Morocco,1909,1910,8000,4272000
+Second Spanish-Moroccan,Spain,1909,1910,2000,19660000
+Italian-Turkish,Italy,1911,1912,6000,34680000
+Italian-Turkish,Turkey,1911,1912,14000,25569000
+First Balkan,Bulgaria,1912,1913,32000,4430000
+First Balkan,Greece,1912,1913,5000,2725000
+First Balkan,Turkey,1912,1913,30000,25700000
+First Balkan,Yugoslavia,1912,1913,15000,3052000
+Second Balkan,Bulgaria,1913,1913,18000,4500000
+Second Balkan,Greece,1913,1913,2500,2744000
+Second Balkan,Romania,1913,1913,1500,7352000
+Second Balkan,Turkey,1913,1913,20000,21331000
+Second Balkan,Yugoslavia,1913,1913,18500,3003000
+First world war,Austria-Hungary,1914,1918,1200000,52594000
+First world war,Belgium,1914,1918,13716,7684000
+First world war,France,1914,1918,1385000,33220000
+First world war,Germany,1914,1918,1773700,67790000
+First world war,Russia,1914,1917,1700000,175100000
+First world war,Turkey,1914,1918,325000,18520000
+First world war,United Kingdom,1914,1918,908371,46048000
+First world war,Yugoslavia,1914,1918,70000,4023000
+First world war,Bulgaria,1915,1918,87500,4900000
+First world war,Italy,1915,1918,650000,36390000
+First world war,Portugal,1916,1918,7222,6000000
+First world war,Romania,1916,1917,335706,8845000
+First world war,Greece,1917,1918,5000,4646000
+First world war,United States of America,1917,1918,116516,103268000
+Estonian Liberation,Estonia,1918,1920,3600,1103000
+Estonian Liberation,Russia,1918,1920,8000,143450000
+Latvian Liberation,Germany,1918,1919,1200,66811000
+Latvian Liberation,Latvia,1918,1920,3046,1596000
+Latvian Liberation,Russia,1918,1920,8000,143450000
+Franco-Turkish,France,1919,1921,5000,31970000
+Franco-Turkish,Turkey,1919,1921,35000,18997000
+Hungarian Adversaries,Czechoslovakia,1919,1919,2000,13398000
+Hungarian Adversaries,Hungary,1919,1919,6000,7880000
+Hungarian Adversaries,Romania,1919,1919,3000,9722000
+Latvian Liberation,Estonia,1919,1920,1000,1105000
+Russo-Polish,Poland,1919,1920,40000,24157000
+Russo-Polish,Russia,1919,1920,60000,142265000
+Second Greco-Turkish,Greece,1919,1922,30000,4674000
+Second Greco-Turkish,Turkey,1919,1922,20000,18997000
+Manchurian,China,1929,1929,3000,478830000
+Second Sino-Japanese,China,1931,1933,50000,487039000
+Second Sino-Japanese,Japan,1931,1933,10000,65457000
+Chaco,Bolivia,1932,1935,56661,2450000
+Chaco,Paraguay,1932,1935,36000,920000
+Saudi-Yemeni,Yemen Arab Republic,1934,1934,2000,2648000
+Conquest of Ethiopia,Ethiopia,1935,1936,16000,13286000
+Conquest of Ethiopia,Italy,1935,1936,4000,42630000
+Second world war,China,1937,1945,2100000,512523000
+Second world war,Japan,1937,1945,1990000,70630000
+Changkufeng,USSR,1938,1938,1200,166859000
+Nomonhan,Japan,1939,1939,20000,71380000
+Nomonhan,Mongolia,1939,1939,3000,742000
+Nomonhan,USSR,1939,1939,5000,170315000
+Russo-Finnish,Finland,1939,1940,24923,3700000
+Russo-Finnish,USSR,1939,1940,126875,170315000
+Second world war,Australia,1939,1945,33826,6968000
+Second world war,Canada,1939,1945,41992,11267000
+Second world war,France,1939,1945,213324,41900000
+Second world war,Germany,1939,1945,3500000,79798000
+Second world war,New Zealand,1939,1945,12200,1642000
+Second world war,Poland,1939,1939,320000,35486000
+Second world war,South Africa,1939,1945,8700,10170000
+Second world war,United Kingdom,1939,1945,418765,47762000
+Second world war,Belgium,1940,1940,9600,8295000
+Second world war,Greece,1940,1941,18300,7319000
+Second world war,Italy,1940,1945,226900,44470000
+Second world war,Netherlands,1940,1940,7900,8880000
+Second world war,Norway,1940,1940,3000,2963000
+Second world war,Bulgaria,1941,1945,10000,6700000
+Second world war,Ethiopia,1941,1941,5000,15513000
+Second world war,Finland,1941,1944,65000,3710000
+Second world war,Hungary,1941,1945,136000,9344000
+Second world war,Romania,1941,1945,300000,13550000
+Second world war,USSR,1941,1945,7500000,196659000
+Second world war,United States of America,1941,1945,405400,133402000
+Second world war,Yugoslavia,1941,1941,305000,15724000
+Second world war,Brazil,1944,1945,1000,45141000
+Second world war,Mongolia,1945,1945,3000,754000
+First Kashmir,India,1947,1949,2500,344367000
+First Kashmir,Pakistan,1947,1949,1000,70050000
+Arab-Israeli,Egypt,1948,1949,2000,19529000
+Arab-Israeli,Israel,1948,1949,3000,873000
+Arab-Israeli,Jordan,1948,1948,1000,1159000
+Arab-Israeli,Syria,1948,1948,1000,3068000
+Korean,China,1950,1953,422612,571889000
+Korean,North Korea,1950,1953,316579,9488000
+Korean,South Korea,1950,1953,113248,20357000
+Korean,United States of America,1950,1953,54487,152271000
+Off-shore Islands,China,1954,1955,1003,600149000
+Off-shore Islands,Taiwan,1954,1955,1367,8750000
+Sinai War,Egypt,1956,1956,3000,23532000
+Soviet Invasion of Hungary,USSR,1956,1956,1500,199658000
+IfniWar,Morocco,1957,1958,1000,10688000
+Taiwan Straits,Taiwan (ROC),1958,1958,1500,10071000
+Assam,India,1962,1962,1353,452212000
+Second Kashmir,India,1965,1965,3261,482530000
+Second Kashmir,Pakistan,1965,1965,3800,113061000
+"Vietnam War, Phase 2",South Korea,1965,1973,4687,28705000
+"Vietnam War, Phase 2",South Vietnam,1965,1975,254257,16120000
+"Vietnam War, Phase 2",United States of America,1965,1973,58153,194303000
+"Vietnam War, Phase 2",Vietnam,1965,1975,700000,19000000
+"Vietnam War, Phase 2",Philippines,1966,1973,1000,32862000
+Six Day War,Egypt,1967,1967,10000,30892000
+Six Day War,Israel,1967,1967,1000,2715000
+Six Day War,Jordan,1967,1967,6100,2038000
+Six Day War,Syria,1967,1967,2500,5680000
+"Second Laotian, Phase 2",Laos,1968,1973,11250,2825000
+"Second Laotian, Phase 2",Vietnam,1968,1973,2250,20280000
+Football War,Honduras,1969,1969,1200,2565000
+War of Attrition,Egypt,1969,1970,5000,32316000
+Communist Coalition,Cambodia,1970,1971,5000,6938000
+Communist Coalition,South Vietnam,1970,1971,1000,18330000
+"Vietnam War, Phase 2",Cambodia,1970,1975,2500,6938000
+Bangladesh,India,1971,1971,3241,551226000
+Bangladesh,Pakistan,1971,1971,7982,62425000
+Yom Kippur War,Egypt,1973,1973,7700,35366000
+Yom Kippur War,Israel,1973,1973,2838,3278000
+Yom Kippur War,Syria,1973,1973,3500,6908000
+Turco-Cypriot,Turkey,1974,1974,1000,39037000
+War over Angola,Angola,1975,1976,1000,6123000
+War over Angola,Cuba,1975,1976,1500,9299000
+"Second Ogaden War, Phase 2",Ethiopia,1977,1978,1800,36053000
+"Second Ogaden War, Phase 2",Somalia,1977,1978,8000,5924000
+Vietnamese-Cambodian,Cambodia,1977,1979,5000,6824000
+Vietnamese-Cambodian,Vietnam,1977,1979,3000,50413000
+Ugandian-Tanzanian,Tanzania,1978,1979,1000,17443000
+Ugandian-Tanzanian,Uganda,1978,1979,1500,12780000
+Sino-Vietnamese Punitive,China,1979,1979,13000,985467000
+Sino-Vietnamese Punitive,Vietnam,1979,1979,8000,52462000
+Iran-Iraq,Iran,1980,1988,750000,39291000
+Iran-Iraq,Iraq,1980,1988,500000,13238000
+War over Lebanon,Syria,1982,1982,1200,9295000
+War over the Aouzou Strip,Chad,1986,1987,1000,5122000
+War over the Aouzou Strip,Libya,1986,1987,7000,3517000
+Sino-Vietnamese Border War,China,1987,1987,1800,1104193000
+Sino-Vietnamese Border War,Vietnam,1987,1987,2200,62452000
+Gulf War,Iraq,1990,1991,40000,18078000
+Gulf War,Kuwait,1990,1991,1000,2141000
+Bosnian Independence,Bosnia,1992,1992,2850,4409000
+Bosnian Independence,Yugoslavia,1992,1992,1890,10448000
+Azeri-Armenian,Armenia,1993,1994,5500,3731000
+Azeri-Armenian,Azerbaijan,1993,1994,8500,7368000
+Badme Border,Eritrea,1998,2000,50000,3577000
+Badme Border,Ethiopia,1998,2000,70000,59649000
+War for Kosovo,Yugoslavia,1999,1999,5000,10637000
+Invasion of Afghanistan,Afghanistan,2001,2001,4000,22080000
+Invasion of Iraq,Iraq,2003,2003,7000,25960000
