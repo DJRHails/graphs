@@ -34,7 +34,10 @@ from graphs import (
     PALETTE,
     finalize,
     footnotes,
+    label_mask,
+    leader_line,
     save_chart,
+    scatter_highlight,
     set_theme,
     subplots,
     x_axis_label,
@@ -124,15 +127,7 @@ for b in history:
             zorder=5,
         )
 for b, color in ((RUSSIA, C_RED), (UKRAINE, PALETTE["blue"])):
-    ax.scatter(
-        b.end_year,
-        b.share,
-        s=area(b.deaths),
-        color=color,
-        edgecolors=C_SPINE,
-        linewidths=1.0,
-        zorder=6,
-    )
+    scatter_highlight(ax, b.end_year, b.share, color=color, size=area(b.deaths), ringed=True)
 
 
 def label(x: float, y: float, rows: list[tuple[str, str]]) -> None:
@@ -141,17 +136,8 @@ def label(x: float, y: float, rows: list[tuple[str, str]]) -> None:
         ax.annotate(
             text, (x, y), xytext=(0, -11.5 * i), textcoords="offset points",
             fontsize=8.5, fontweight=weight, color=C_SPINE, va="center", zorder=8,
-            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8, "alpha": 0.85},
+            bbox=label_mask(pad=0.8, alpha=0.85),
         )  # fmt: skip
-
-
-def leader(start: tuple[float, float], end: tuple[float, float], bend: float) -> None:
-    """Thin curved rule from a label to its bubble."""
-    ax.annotate(
-        "", xy=end, xytext=start, zorder=7,
-        arrowprops={"arrowstyle": "-", "color": C_SPINE, "linewidth": 0.9,
-                    "connectionstyle": f"arc3,rad={bend}", "shrinkA": 0, "shrinkB": 0},
-    )  # fmt: skip
 
 
 toll = {(b.war, b.country): b for b in history}
@@ -183,8 +169,8 @@ label(1996.5, 11.5, [
     ("Iraq", "medium"), (fact("Iran-Iraq", "Iraq"), "normal"),
     ("Iran", "medium"), (fact("Iran-Iraq", "Iran"), "normal"),
 ])  # fmt: skip
-leader((1893, 5.2), (1907.5, 2.62), 0.3)
-leader((1889, 1.45), (1906.8, 0.86), 0.3)
+leader_line(ax, (1893, 5.2), (1907.5, 2.62))
+leader_line(ax, (1889, 1.45), (1906.8, 0.86))
 
 label(1914, 0.0062, [("Russia-Ukraine war†", "bold")])
 for row, (b, color, text) in enumerate(
@@ -202,7 +188,7 @@ for row, (b, color, text) in enumerate(
         text, (1, 0.5), xycoords=name, xytext=(3, 0), textcoords="offset points",
         fontsize=8.5, color=C_SPINE, va="center", zorder=8,
     )  # fmt: skip
-leader((1992, 0.0068), (2028, 0.33), 0.42)
+leader_line(ax, (1992, 0.0068), (2028, 0.33), bend=0.42)
 
 # Size key: open circles drawn at the same area scale as the data.
 ax.text(

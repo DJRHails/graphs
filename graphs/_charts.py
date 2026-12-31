@@ -393,9 +393,26 @@ def scatter_standard(ax, x, y, *, color: str | None = None, size: float = 16.0):
     return ax.scatter(x, y, s=size, color=color, alpha=0.5, linewidths=0, zorder=3)
 
 
-def scatter_highlight(ax, x, y, *, color: str | None = None, size: float = 16.0):
-    """Outlier / labelled-point scatter: 4px width, 100% opacity, no stroke."""
+def scatter_highlight(
+    ax,
+    x,
+    y,
+    *,
+    color: str | None = None,
+    size: float | Sequence[float] = 16.0,
+    ringed: bool = False,
+):
+    """Outlier / labelled-point scatter: 4px width, 100% opacity, no stroke.
+
+    Args:
+        size: Marker area in points², one value or one per point.
+        ringed: Outline each point in the dark spine colour and lift it over
+            the lines, for the few points a label names on top of a same-hue
+            cloud or trend.
+    """
     color = color or C_RED
+    if ringed:
+        return ax.scatter(x, y, s=size, color=color, edgecolors=C_SPINE, linewidths=1.1, zorder=5.5)
     return ax.scatter(x, y, s=size, color=color, alpha=1.0, linewidths=0, zorder=4)
 
 

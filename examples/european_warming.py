@@ -30,7 +30,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import matplotlib.patheffects as pe
 import numpy as np
 
 from graphs import (
@@ -38,6 +37,7 @@ from graphs import (
     C_RED,
     finalize,
     footnotes,
+    halo,
     save_chart,
     set_theme,
     subplots,
@@ -72,25 +72,18 @@ C_WORLD = "#656566"  # medium grey, the global-mean reference line
 fig, ax = subplots("daily", height=4.4)
 
 
-def halo(linewidth, extra=2.2):
-    """White outline behind a line so crossings read cleanly (as bump_chart).
-
-    Only the two highlighted lines get one — the faded backdrop reads as a
-    single mass, so haloing it would just carve distracting white gaps.
-    """
-    return [pe.withStroke(linewidth=linewidth + extra, foreground="white")]
-
-
+# Only the two highlighted lines get a halo — the faded backdrop reads as a
+# single mass, so haloing it would just carve distracting white gaps.
 for series in backdrop.values():
     ax.plot(YEARS, series, color=C_BACKDROP, linewidth=1.6, zorder=2,
             solid_capstyle="round", solid_joinstyle="round")
 
 ax.plot(YEARS, world, color=C_WORLD, linewidth=2.6, zorder=4,
         solid_capstyle="round", solid_joinstyle="round",
-        path_effects=halo(2.6))
+        path_effects=halo(2.6, extra=2.2))
 ax.plot(YEARS, europe, color=C_RED, linewidth=2.9, zorder=5,
         solid_capstyle="round", solid_joinstyle="round",
-        path_effects=halo(2.9))
+        path_effects=halo(2.9, extra=2.2))
 
 # Direct labels sit on the two highlighted lines.
 ax.text(2006, 0.18, "Europe", color=C_RED, fontsize=11,

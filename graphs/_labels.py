@@ -12,6 +12,7 @@ import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 from matplotlib.transforms import offset_copy
 
+from graphs._annotations import _span_bands
 from graphs._fonts import _get_font
 
 # Halo colour for label strokes. C_BG is "none" (transparent) under the new
@@ -279,6 +280,11 @@ def y_labels_on_grid(
     gridded tick, the bottom baseline is itself extended into the gutter so
     it ends flush with the gridlines rather than at the data edge.
 
+    A gridded tick whose label is blank still gets its extension, so a rule
+    never stops short of its neighbours. ``highlight_band`` tints are carried
+    to the same outer edge, and ``baseline_labels`` names are seated on it in
+    place of their tick's number.
+
     Call AFTER ``finalize()`` (labels and limits must be final). Native
     tick labels are replaced by figure-stable text artists; the series
     stay clipped at the axes edge — only grid strokes cross into the
@@ -299,7 +305,7 @@ def y_labels_on_grid(
     ticks = [
         (loc, label)
         for loc, label in zip(ax.get_yticks(), ax.get_yticklabels())
-        if label.get_text() and label.get_visible()
+        if label.get_visible()
     ]
     y_lo, y_hi = sorted(ax.get_ylim())
     # The physical floor is whichever bound matplotlib draws at the bottom edge —
@@ -308,7 +314,7 @@ def y_labels_on_grid(
     # the visual top on inverted axes.
     floor_loc = ax.get_ylim()[0]
     ticks = [(loc, label) for loc, label in ticks if y_lo <= loc <= y_hi]
-    if not ticks:
+    if not any(label.get_text() for _, label in ticks):
         return
 
     # Categorical axes (bar rows, thermometer categories — anything whose tick
@@ -317,7 +323,7 @@ def y_labels_on_grid(
     # and a multi-line label overlaps it outright. The finalize gate checks
     # y-gridline visibility, but a hand-rolled categorical chart that leaves
     # the y-grid flag on would slip through — guard on the label text itself.
-    if not _ticks_are_numeric(label.get_text() for _, label in ticks):
+    if not _ticks_are_numeric(label.get_text() for _, label in ticks if label.get_text()):
         return
 
     # Clear any previous application (idempotent re-styling).
@@ -331,6 +337,7 @@ def y_labels_on_grid(
         label.get_window_extent(renderer=renderer).x0
         + label.get_window_extent(renderer=renderer).width / 2
         for _, label in ticks
+        if label.get_text()
     ]
     side = (
         "left"
@@ -353,6 +360,12 @@ def y_labels_on_grid(
         edge_frac, near_frac, text_ha = 1.0 + gutter_frac, 1.0, "right"
     else:
         edge_frac, near_frac, text_ha = -gutter_frac, 0.0, "left"
+
+    _span_bands(ax, min(0.0, edge_frac), max(1.0, edge_frac))
+    baseline, side_names = getattr(ax, "_graphs_baseline_labels", (None, []))
+    for name in side_names:
+        name.xy = (edge_frac, baseline)
+        name.set_ha(text_ha)
 
     gridlines = ax.get_ygridlines()
     grid_by_loc = dict(zip(ax.get_yticks(), gridlines))
@@ -390,6 +403,9 @@ def y_labels_on_grid(
                     gid="y-labels-on-grid",
                 )
             )
+        renamed = baseline is not None and abs(loc - baseline) <= 1e-9 * (y_hi - y_lo)
+        if renamed or not label.get_text():
+            continue
         text = ax.text(
             edge_frac,
             loc,

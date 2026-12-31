@@ -21,12 +21,18 @@ Project overrides versus the styleguide:
 """
 
 from graphs._annotations import (
+    baseline_labels,
     broken_axis,
     callout,
     direction_label,
+    halo,
+    highlight_band,
     highlight_label,
     highlight_panel,
     index_marker,
+    italic_text,
+    label_mask,
+    leader_line,
     number_box,
     threshold_arrows,
 )
@@ -177,7 +183,13 @@ __all__ = [
     "callout",
     "direction_label",
     "highlight_panel",
+    "highlight_band",
     "highlight_label",
+    "baseline_labels",
+    "leader_line",
+    "halo",
+    "label_mask",
+    "italic_text",
     "index_marker",
     "broken_axis",
     "number_box",
