@@ -489,7 +489,7 @@ worked reference.
 | `dot_plot(ax, categories, series, *, size=150)`                     | Cleveland dot plot; same-value dots in a row merge into pie-split markers. Returns legend handles. |
 | `pie_marker(ax, x, y, wedge_colors, *, size=150)`                   | One marker split into N equal wedges so overlapping points stay visible. |
 | `scatter_standard(ax, x, y)`                                        | General-trend scatter, 50% opacity, no stroke.         |
-| `scatter_highlight(ax, x, y)`                                       | Outlier / labelled scatter, 100% opacity.              |
+| `scatter_highlight(ax, x, y, *, size=16, ringed=False)`             | Outlier / labelled scatter, 100% opacity. `ringed=True` outlines the named points and lifts them over a same-hue cloud or trend. |
 | `scatter_category(ax, x, y)`                                        | Bubble dot, 50% fill + 0.3px stroke for overlap.       |
 | `trend_line(ax, x, y)`                                              | Dashed 1px trend line.                                 |
 | `smoothed_line(ax, x, y, *, color)`                                 | Three-layer scatter + CI band + smoothed line.         |
@@ -501,6 +501,12 @@ worked reference.
 |---------------------------------------------------------------------|--------------------------------------------------------|
 | `callout(ax, xy, text, *, xytext, arrow=True)`                      | Pale-fill text callout with optional arrow.            |
 | `highlight_panel(ax, x_start, x_end, *, label=None)`                | Vertical event-period band.                            |
+| `highlight_band(ax, y_start, y_end, *, color=…, alpha=0.3)`         | Horizontal value band ("everything below zero") that runs on under the y-label column, flush with the gridlines. Call BEFORE `finalize`; never a bare `axhspan`, which stops at the axes edge and leaves the numbers on white. |
+| `baseline_labels(ax, above, below, *, y=0)`                         | Names the two sides of a baseline ("Approve" / "Disapprove") in the y-label column and drops the "0" they make redundant; the zero rule still runs full width. Call BEFORE `finalize`. |
+| `leader_line(ax, start, end, *, bend=0.3, dot=False)`               | Thin curved rule from a label to the mark it names. `dot=True` when it lands on a bare line. |
+| `halo(linewidth=0, *, extra=2)`                                     | `path_effects=` white outline that lifts a line (pass its width) or text off what it crosses. |
+| `label_mask(*, pad=1.5, alpha=1)`                                   | `bbox=` that blanks gridlines or spokes behind an in-chart label. |
+| `italic_text()`                                                     | Text kwargs for real italics (`**italic_text()`); the condensed face has none, so `style="italic"` alone renders upright. |
 | `highlight_label(ax, xy, text, *, role="primary")`                  | Single-point label. `"secondary"` = grey/caps/light.   |
 | `index_marker(ax, x, *, y=100)`                                     | Red rule + black dot for index charts.                 |
 | `broken_axis(ax, *, axis="y", side="auto")`                         | Non-zero-baseline heartbeat mark. Line/scatter/thermometer. `side="auto"` follows the y-label side. |
@@ -546,8 +552,8 @@ worked reference.
 
 1. `set_theme()`.
 2. (If not the default cycle) `ax.set_prop_cycle(color=cycle_for("…"))`.
-3. Plot — `ci_fill` and `highlight_panel` first so they sit behind the data.
-4. Annotate — `callout`, `highlight_label`, `index_marker`, `broken_axis`.
+3. Plot — `ci_fill`, `highlight_panel` and `highlight_band` first so they sit behind the data.
+4. Annotate — `callout`, `highlight_label`, `leader_line`, `baseline_labels`, `index_marker`, `broken_axis`.
 5. Direct label — `label_lines(ax)` over `smart_legend(ax)` for line charts.
 6. `finalize(ax, title, descriptor, source)` last — auto-sizes margins.
 7. Faceted: `finalize()` on the first axes with `title_x` pinned and
@@ -663,9 +669,9 @@ pattern.
 - [`paper_cue_bars.py`](./examples/paper_cue_bars.py) — **Load when:** a figure for a paper comparing a few conditions across groups, where the same conditions recur in other figures and some conditions are literal strings (tokens, prompts). `concept_colors` carried into value labels and group labels (no legend), monospace token chips on the ticks, a two-level x-axis (bars on major ticks, bracketed groups on minor ticks), `save_chart(deck=True, formats=("png", "pdf"))` for the caption variant.
 - [`paper_benchmark_grid.py`](./examples/paper_benchmark_grid.py) — **Load when:** a grid of small multiples where the reader should compare along one direction first (one model across benchmarks) — spacing, not rules or boxes, does the grouping. `row_emphasis`, shared-y right axis on the last column, `panel_label` headings, `top_legend` keyed by the shared `concept_colors` map.
 - [`paper_training_curves.py`](./examples/paper_training_curves.py) — **Load when:** training or sweep curves per model where each model's story reads top-to-bottom (the curves, then a derived gap) — one column per entity. `column_emphasis`, `height_ratios` for a shorter derived panel, direct labels in each concept's darkened ink where the curves diverge, model names inside the panels instead of `panel_label` (a heading band would split every column).
-- [`economist_accuracy.py`](./examples/economist_accuracy.py) — **Load when:** a scatter of 1,000+ points on two scored dimensions, where the reader needs to know what each corner *means* and a couple of points are anecdotes worth naming. Mid-scale rules make quadrants named by red edge cues ("← Mainstream", "Bang on ↑"), a faded single-hue cloud, ringed anecdote dots, a white-haloed dashed trend over per-score averages, a framed plot with end-only ticks.
+- [`economist_accuracy.py`](./examples/economist_accuracy.py) — **Load when:** a scatter of 1,000+ points on two scored dimensions, where the reader needs to know what each corner *means* and a couple of points are anecdotes worth naming. Mid-scale rules make quadrants named by red edge cues ("← Mainstream", "Bang on ↑"), a faded single-hue cloud, `scatter_highlight(ringed=True)` anecdote dots, a dashed trend with a `halo` over per-score averages, a framed plot with end-only ticks.
 - [`house_swing.py`](./examples/house_swing.py) — **Load when:** a signed change for thousands of places, where a choropleth would let empty land outvote cities. Wind-map of one triangle per county: direction and hue carry the sign, length and lean the size (from a visible minimum), base width the votes; `PolyCollection` over TopoJSON borders decoded without a geo dependency. Real AP counts.
-- [`war_deaths.py`](./examples/war_deaths.py) — **Load when:** a bubble chart whose y values span five or more orders of magnitude, and one present-day case must be read against a long history. Log y-axis, bubble *area* as a third variable with an open-circle size key, largest-first drawing with white edges, outlined precedents against one solid pair, stacked labels with curved leaders. Real Correlates of War data.
-- [`presidential_approval.py`](./examples/presidential_approval.py) — **Load when:** one noisy current series is judged against smoothed precedents aligned to the same start, and crossing zero matters. Faded weekly dots under a heavy haloed trend, thin context lines with italic labels, a tinted negative half with both sides of zero named, month ticks with a long year-break tick.
+- [`war_deaths.py`](./examples/war_deaths.py) — **Load when:** a bubble chart whose y values span five or more orders of magnitude, and one present-day case must be read against a long history. Log y-axis, bubble *area* as a third variable with an open-circle size key, largest-first drawing with white edges, outlined precedents against one solid pair, stacked labels with `leader_line`s. Real Correlates of War data.
+- [`presidential_approval.py`](./examples/presidential_approval.py) — **Load when:** one noisy current series is judged against smoothed precedents aligned to the same start, and crossing zero matters. Faded weekly dots under a heavy trend with a `halo`, thin context lines with `italic_text` labels, a `highlight_band` over the negative half, `baseline_labels` in place of the "0", month ticks with a long year-break tick.
 - [`nvidia_deals.py`](./examples/nvidia_deals.py) — **Load when:** one hub's ties to a dozen or so partners, where the *kind* of tie matters more than its size and most values are unknown. Hub-and-spoke of equal circles in staggered rows: fill = kind of partner, dotted outline = equity, black pill = dollar commitment, `concept_colors` headings instead of a legend. For flows or architectures use the `diagram-design` skill.
 - [`national_anthems.py`](./examples/national_anthems.py) — **Load when:** a small bubble scatter with a weak trend, where a few named outliers are the story and the rest should only show density. Solid outlined bubbles with hand-placed labels over low-opacity same-hue context, dashed `C_RED` trend, size note masking the top gridline.

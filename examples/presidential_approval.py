@@ -7,9 +7,10 @@
 One noisy present-day series against two smoothed precedents. Trump II keeps
 its weekly polls as faded dots under a heavy trend line, so the reader sees
 both the scatter and the direction; Biden and Trump I are thin lines only,
-aligned to the same point in their terms. Everything below zero is tinted and
-the zero line is named on both sides ("Approve" / "Disapprove"), so the sign
-of net approval needs no explaining.
+aligned to the same point in their terms. Everything below zero is tinted,
+right out under the scale numbers, and the zero line is named on both sides
+("Approve" / "Disapprove") instead of numbered, so the sign of net approval
+needs no explaining.
 
 Values are read off the published chart: one dot per weekly poll, plus points
 along each smoothed line.
@@ -23,16 +24,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import matplotlib.dates as mdates
 import numpy as np
-from matplotlib import patheffects
 from scipy.interpolate import CubicSpline
 
 from graphs import (
     C_LABEL_MUTED,
     C_RED,
     C_SPINE,
+    baseline_labels,
     finalize,
     footnotes,
+    halo,
+    highlight_band,
+    italic_text,
+    leader_line,
     save_chart,
+    scatter_highlight,
     set_theme,
     subplots,
 )
@@ -78,7 +84,6 @@ BIDEN = [
     (86.20, -8.27), (88.25, -8.08), (90.29, -8.32), (94.38, -7.26), (98.29, -4.85),
 ]  # fmt: skip
 
-C_TINT = "#FDF0EC"  # disapproval half
 C_SALMON = "#F0A08F"  # same hue as Trump II, faded: same man, earlier term
 
 
@@ -96,7 +101,8 @@ def smooth(samples: list[tuple[float, float]]) -> tuple[list[date], np.ndarray]:
 
 fig, ax = subplots("daily", height=5.8)
 
-ax.axhspan(-40, 0, color=C_TINT, linewidth=0, zorder=0)
+highlight_band(ax, -40, 0)
+baseline_labels(ax, "Approve", "Disapprove")
 
 polls = [(week(i), v) for i, v in enumerate(POLLS) if v is not None]
 ax.scatter(*zip(*polls), s=26, color=C_RED, alpha=0.38, linewidths=0, zorder=3)
@@ -105,15 +111,13 @@ ax.plot(*smooth(BIDEN), color="#A6A6A6", linewidth=1.8, zorder=4)
 ax.plot(*smooth(TRUMP_I), color=C_SALMON, linewidth=1.8, zorder=4)
 ax.plot(
     *smooth(TRUMP_II), color=C_RED, linewidth=3.2, solid_capstyle="butt", zorder=5,
-    path_effects=[patheffects.withStroke(linewidth=5.2, foreground="white")],
+    path_effects=halo(3.2),
 )  # fmt: skip
 latest_week, latest = TRUMP_II[-1]
-ax.scatter(
-    [week(latest_week)], [latest], s=75, color=C_RED, edgecolors=C_SPINE, linewidths=1.1, zorder=7
-)
+scatter_highlight(ax, [week(latest_week)], [latest], size=75, ringed=True)
 
 # Precedents in italic, the subject in bold.
-italic = {"family": "IBM Plex Sans", "style": "italic", "fontsize": 9.5}  # Condensed has no italic
+italic = italic_text() | {"fontsize": 9.5}
 ax.text(week(8), 13.4, "Biden", color=C_LABEL_MUTED, **italic)
 ax.text(week(1.6), -17.9, "Trump I", color=C_RED, alpha=0.85, **italic)
 ax.text(
@@ -121,16 +125,8 @@ ax.text(
     fontweight="bold", linespacing=1.35, va="center",
 )  # fmt: skip
 
-leader = {"arrowstyle": "-", "color": C_SPINE, "linewidth": 0.9, "shrinkA": 0, "shrinkB": 0}
-ax.annotate("", xy=(week(4.43), -5.92), xytext=(week(5.6), -15.3), zorder=6,
-            arrowprops=leader | {"connectionstyle": "arc3,rad=-0.22"})  # fmt: skip
-ax.scatter([week(4.43)], [-5.92], s=8, color=C_SPINE, zorder=7)
-ax.annotate("", xy=(week(95.2), -28.6), xytext=(week(66), -36.5), zorder=6,
-            arrowprops=leader | {"connectionstyle": "arc3,rad=0.28"})  # fmt: skip
-
-for y, text, va in ((1.0, "Approve", "bottom"), (-1.1, "Disapprove", "top")):
-    ax.text(1.0, y, text, transform=ax.get_yaxis_transform(), ha="right", va=va,
-            fontsize=10, fontweight="bold", color=C_SPINE, zorder=8)  # fmt: skip
+leader_line(ax, (week(5.6), -15.3), (week(4.43), -5.92), bend=-0.22, dot=True)
+leader_line(ax, (week(66), -36.5), (week(95.2), -28.6), bend=0.28)
 
 ax.set_xlim(START, date(2027, 1, 20))
 ax.set_ylim(-40, 21)

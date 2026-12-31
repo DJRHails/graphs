@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import matplotlib.font_manager as fm
 import matplotlib.patches as mpatches
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
+from matplotlib.transforms import Bbox, TransformedBbox
 
-from graphs._fonts import _get_font_condensed
+from graphs._fonts import _get_font, _get_font_condensed
 from graphs._palette import (
     C_BOX_FILL,
     C_HIGHLIGHT_PANEL,
+    C_HIGHLIGHT_PANEL_RED,
     C_LABEL,
     C_LABEL_MUTED,
     C_RED,
@@ -109,6 +112,152 @@ def highlight_panel(
             color=C_LABEL_MUTED,
             family=_get_font_condensed(),
         )
+
+
+def highlight_band(
+    ax, y_start: float, y_end: float, *, color: str = C_HIGHLIGHT_PANEL_RED, alpha: float = 0.3
+):
+    """Horizontal value band behind the data, running under the y-label column.
+
+    The horizontal sibling of :func:`highlight_panel`, for tinting a range of
+    *values* ("everything below zero"). A band that stops at the axes edge
+    leaves the scale numbers on bare white, so they read as belonging to
+    something else; ``finalize`` (through ``y_labels_on_grid``) carries this
+    one on to the column's outer edge, flush with the gridlines.
+
+    Call BEFORE ``finalize``. With ``y_labels="ticks"`` the band stays inside
+    the axes.
+
+    Args:
+        y_start, y_end: Band bounds in data coordinates; clipped to the y-limits.
+
+    Returns:
+        The band's ``Rectangle``.
+    """
+    band = mpatches.Rectangle(
+        (0, y_start),
+        1,
+        y_end - y_start,
+        transform=ax.get_yaxis_transform(which="grid"),
+        color=color,
+        alpha=alpha,
+        linewidth=0,
+        zorder=0,
+    )
+    ax.add_patch(band)
+    ax._graphs_bands = [*getattr(ax, "_graphs_bands", []), band]
+    return band
+
+
+def _span_bands(ax, x_start: float, x_end: float) -> None:
+    """Stretch the axes' highlight bands to ``x_start``-``x_end`` (axes fraction)."""
+    for band in getattr(ax, "_graphs_bands", []):
+        band.set_x(x_start)
+        band.set_width(x_end - x_start)
+        # The default clip is the axes box, which would cut the gutter off.
+        band.set_clip_box(
+            TransformedBbox(Bbox.from_extents(x_start, 0, x_end, 1), ax.transAxes)
+        )
+
+
+def baseline_labels(
+    ax, above: str, below: str, *, y: float = 0.0, fontsize: float = 10.0
+) -> None:
+    """Name the two sides of a baseline in place of its number.
+
+    "Approve" over "Disapprove" says what the sign means, which makes the "0"
+    between them redundant, so ``finalize`` drops that tick's label (its rule
+    still runs the full width) and seats both names flush with the y-label
+    column's outer edge.
+
+    Call BEFORE ``finalize``. With ``y_labels="ticks"`` the number stays and
+    the names sit inside the axes at its right edge.
+
+    Args:
+        above, below: Names for the values over and under the baseline.
+        y: The baseline. Its tick label is the one dropped.
+    """
+    labels = [
+        ax.annotate(
+            text,
+            (1.0, y),
+            xycoords=ax.get_yaxis_transform(which="grid"),
+            xytext=(0, offset),
+            textcoords="offset points",
+            ha="right",
+            va=va,
+            fontsize=fontsize,
+            fontweight="bold",
+            family=_get_font_condensed(),
+            color=C_SPINE,
+            zorder=8,
+        )
+        for text, offset, va in ((above, 4, "bottom"), (below, -4, "top"))
+    ]
+    ax._graphs_baseline_labels = (y, labels)
+
+
+def leader_line(
+    ax,
+    start: tuple[float, float],
+    end: tuple[float, float],
+    *,
+    bend: float = 0.3,
+    dot: bool = False,
+    color: str = C_SPINE,
+):
+    """Thin curved rule tying a label to the mark it names.
+
+    For a label that can't sit beside its mark. The curve is what keeps it from
+    reading as data on a chart full of straight rules.
+
+    Args:
+        start: Label end, in data coordinates.
+        end: Mark end, in data coordinates.
+        bend: Curvature; the sign picks the side it bows to, ``0`` is straight.
+        dot: Finish on a small dot, for a leader that lands on a bare line
+            rather than on a marker.
+    """
+    if dot:
+        ax.scatter(*end, s=8, color=color, linewidths=0, zorder=7)
+    return ax.annotate(
+        "",
+        xy=end,
+        xytext=start,
+        zorder=6,
+        arrowprops={
+            "arrowstyle": "-",
+            "color": color,
+            "linewidth": 0.9,
+            "connectionstyle": f"arc3,rad={bend}",
+            "shrinkA": 0,
+            "shrinkB": 0,
+        },
+    )
+
+
+def halo(linewidth: float = 0.0, *, extra: float = 2.0, color: str = "white") -> list:
+    """``path_effects`` outline that lifts a line or text off what it crosses.
+
+    Args:
+        linewidth: The line's own width; leave at 0 for text.
+        extra: Total width the outline adds, in points (half shows each side).
+    """
+    return [pe.withStroke(linewidth=linewidth + extra, foreground=color)]
+
+
+def label_mask(*, pad: float = 1.5, alpha: float = 1.0) -> dict:
+    """``bbox=`` that blanks the gridlines or spokes behind an in-chart label."""
+    return {"facecolor": "white", "edgecolor": "none", "pad": pad, "alpha": alpha}
+
+
+def italic_text() -> dict[str, str]:
+    """Text kwargs for real italics: ``ax.text(..., **italic_text())``.
+
+    The theme's condensed face ships no italic, so ``style="italic"`` alone
+    silently renders upright. This switches to the full-width face, which has one.
+    """
+    return {"family": _get_font(), "style": "italic"}
 
 
 def highlight_label(

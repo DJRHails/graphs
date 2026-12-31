@@ -27,7 +27,9 @@ from graphs import (
     C_SPINE,
     finalize,
     footnotes,
+    label_mask,
     save_chart,
+    scatter_highlight,
     set_theme,
     subplots,
     x_axis_label,
@@ -87,7 +89,7 @@ ax.scatter(
 )
 ax.plot(*zip(*TREND), color=C_RED, linewidth=1.8, linestyle=(0, (3.4, 1.3)), zorder=4)
 x, y, r = zip(*NAMED.values())
-ax.scatter(x, y, s=[area(v) for v in r], color=C_RED, edgecolors=C_SPINE, linewidths=1.0, zorder=5)
+scatter_highlight(ax, x, y, size=[area(v) for v in r], ringed=True)
 for name, (lx, ly, ha) in LABELS.items():
     ax.text(lx, ly, name, ha=ha, va="center", fontsize=9.5, color=C_SPINE, zorder=6)
 
@@ -95,7 +97,7 @@ for name, (lx, ly, ha) in LABELS.items():
 ax.text(
     1733, 11.55, "Circle size = anthem\nlength, words", fontsize=9, fontweight="medium",
     color=C_LABEL_MUTED, va="center", linespacing=1.3, zorder=6,
-    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5},
+    bbox=label_mask(),
 )  # fmt: skip
 
 ax.set_xlim(1733, 2045)

@@ -24,7 +24,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 from matplotlib.patches import Circle, Rectangle
 
-from graphs import C_SPINE, concept_colors, finalize, footnotes, save_chart, set_theme, subplots
+from graphs import (
+    C_SPINE,
+    concept_colors,
+    finalize,
+    footnotes,
+    label_mask,
+    save_chart,
+    set_theme,
+    subplots,
+)
 
 set_theme()
 
@@ -168,7 +177,7 @@ for x, kind in ((155, "AI labs"), (477, "Neoclouds"), (782, "Financial firms")):
     ax.text(
         x, 642, kind, color=KIND_INK[kind], fontsize=11, fontweight="bold",
         ha="center", va="center", zorder=2,
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5},
+        bbox=label_mask(),
     )  # fmt: skip
 
 # Key for the two deal codes.

@@ -19,10 +19,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import matplotlib.font_manager as fm
-
 from examples._data import load_csv_lines
-from graphs import C_LABEL, C_SPINE, PALETTE, finalize, save_chart, set_theme, subplots, y_axis_label
+from graphs import (
+    C_LABEL,
+    C_SPINE,
+    PALETTE,
+    finalize,
+    italic_text,
+    save_chart,
+    set_theme,
+    subplots,
+    y_axis_label,
+)
 
 set_theme()
 
@@ -80,10 +88,9 @@ for name, x, y in focus_rows:
                 fontsize=8, color=C_LABEL, fontweight=weight,
                 ha="left" if dx >= 0 else "right")
 
-oecd_fp = fm.FontProperties(family="IBM Plex Sans", style="italic", size=8)
 ax.annotate("OECD average", xy=(oecd_x, oecd_y), xytext=(8, -2),
             textcoords="offset points",
-            color=C_LABEL, fontproperties=oecd_fp, ha="left")
+            color=C_LABEL, fontsize=8, ha="left", **italic_text())
 
 ax.set_xlim(0, 30)
 ax.set_ylim(0, 18)

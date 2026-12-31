@@ -25,7 +25,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np
-from matplotlib import patheffects
 from scipy.interpolate import PchipInterpolator
 
 from graphs import (
@@ -34,7 +33,11 @@ from graphs import (
     C_RED,
     C_SPINE,
     finalize,
+    halo,
+    italic_text,
+    leader_line,
     save_chart,
+    scatter_highlight,
     set_theme,
     subplots,
     x_axis_label,
@@ -56,9 +59,8 @@ TREND = [
     (6.73, 5.28), (7.04, 5.08), (7.27, 4.76), (7.44, 4.38), (7.62, 3.84),
 ]  # fmt: skip
 
-# Headlines quoted from the paper are italic; Plex Sans Condensed ships no italic.
-QUOTED = {"family": "IBM Plex Sans", "style": "italic", "fontsize": 8.5, "linespacing": 1.3}
-HALO = [patheffects.withStroke(linewidth=2.6, foreground="white")]
+# Headlines quoted from the paper are italic.
+QUOTED = italic_text() | {"fontsize": 8.5, "linespacing": 1.3}
 
 fig, ax = subplots("daily", height=5.2)
 
@@ -76,22 +78,20 @@ ax.plot(
     color=C_SPINE,
     linewidth=2.0,
     linestyle=(0, (3.2, 1.4)),
-    path_effects=[patheffects.withStroke(linewidth=4.0, foreground="white")],
+    path_effects=halo(2.0),
     zorder=5,
 )
 ax.scatter(
     range(len(AVERAGES)), AVERAGES, s=26, color=C_SPINE, edgecolors="white",
     linewidths=0.8, zorder=6, clip_on=False,
 )  # fmt: skip
-ax.scatter(
-    [6.74, 2.0], [9.71, 1.33], s=72, color=C_RED, edgecolors=C_SPINE, linewidths=1.3, zorder=7
-)
+scatter_highlight(ax, [6.74, 2.0], [9.71, 1.33], size=72, ringed=True)
 
 
 def note(x: float, y: float, text: str, **kwargs) -> None:
     """In-chart annotation with a white halo, so it reads over the cloud."""
     style = {"fontsize": 9, "color": C_SPINE, "ha": "center", "va": "center"} | kwargs
-    ax.text(x, y, text, path_effects=HALO, zorder=8, **style)
+    ax.text(x, y, text, path_effects=halo(extra=2.6), zorder=8, **style)
 
 
 note(6.98, 9.36, "Jan 2020", ha="left")
@@ -101,11 +101,7 @@ note(2.0, 2.53, "Secret weapons", **QUOTED)
 note(2.0, 2.01, "(Iraq war)")
 note(1.35, 6.0, "Smoothed\ntrend", fontweight="medium", linespacing=1.25)
 note(5.12, 6.5, "Averages", ha="left", fontweight="medium")
-ax.annotate(
-    "", xy=(5.09, 5.88), xytext=(5.35, 6.28), zorder=6,
-    arrowprops={"arrowstyle": "-", "color": C_SPINE, "linewidth": 0.9,
-                "connectionstyle": "arc3,rad=-0.4", "shrinkA": 0, "shrinkB": 0},
-)  # fmt: skip
+leader_line(ax, (5.35, 6.28), (5.09, 5.88), bend=-0.4)
 
 cue = {"color": C_RED, "fontweight": "medium", "fontsize": 9.5}
 note(9.75, 6.5, "Bang on ↑", ha="right", **cue)

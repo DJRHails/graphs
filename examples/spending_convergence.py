@@ -18,7 +18,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import matplotlib.patheffects as patheffects
 import matplotlib.ticker as ticker
 import numpy as np
 
@@ -28,6 +27,7 @@ from graphs import (
     C_RED,
     broken_axis,
     finalize,
+    halo,
     inset_tick_labels,
     save_chart,
     set_theme,
@@ -116,7 +116,7 @@ ax.plot(
     color=C_RED,
     linewidth=1.8,
     zorder=4,
-    path_effects=[patheffects.withStroke(linewidth=3.8, foreground="white")],
+    path_effects=halo(1.8),
 )
 
 # Direct in-chart series labels. The reference sets both in plain dark
