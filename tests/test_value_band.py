@@ -6,6 +6,7 @@ matplotlib.use("Agg")
 
 import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 from matplotlib.colors import to_rgba
 
@@ -13,6 +14,7 @@ from graphs import (
     C_SPINE,
     baseline_labels,
     finalize,
+    halo,
     highlight_band,
     italic_text,
     leader_line,
@@ -88,6 +90,19 @@ def test_baseline_labels_replace_the_number_and_keep_its_rule(ax):
     assert names["Disapprove"].y1 < zero_px < names["Approve"].y0
 
 
+def test_baseline_labels_follow_a_left_column_and_a_nonzero_baseline(ax):
+    baseline_labels(ax, "Above target", "Below target", y=-20)
+    _finish(ax, y_axis_right=False)
+    frozen = _frozen_labels(ax)
+    assert "0" in frozen
+    assert len(frozen) == 3  # 20, 0 and -40: only the baseline's own number goes
+    renderer = ax.figure.canvas.get_renderer()
+    edge_px = ax.transAxes.transform((_stub_at(ax, -20).get_xdata()[1], 0))[0]
+    names = {t.get_text(): t.get_window_extent(renderer) for t in ax.texts}
+    assert names["Above target"].x0 == pytest.approx(edge_px, abs=1.5)
+    assert names["Below target"].x0 == pytest.approx(edge_px, abs=1.5)
+
+
 def test_blank_tick_keeps_its_gridline_extension(ax):
     ax.set_yticklabels(["20", "0", "", "-40"])
     _finish(ax)
@@ -111,3 +126,14 @@ def test_ringed_highlight_is_outlined_and_sits_over_the_lines(ax):
     dots = scatter_highlight(ax, [1, 2], [-5, -28], size=[40, 90], ringed=True)
     assert to_rgba(dots.get_edgecolor()[0]) == to_rgba(C_SPINE)
     assert dots.get_zorder() > max(line.get_zorder() for line in ax.lines)
+
+
+def test_halo_shows_either_side_of_a_line_of_any_width():
+    fig = plt.figure(figsize=(1, 1), dpi=72, facecolor="blue")
+    fig.add_artist(
+        plt.Line2D([0, 1], [0.5, 0.5], color="red", linewidth=10, path_effects=halo(10, extra=8))
+    )
+    fig.canvas.draw()
+    column = np.asarray(fig.canvas.buffer_rgba())[:, 36, :3]
+    plt.close(fig)
+    assert (column == 255).all(axis=1).sum() == pytest.approx(8, abs=2)

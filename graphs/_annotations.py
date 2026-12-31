@@ -168,7 +168,10 @@ def baseline_labels(
     "Approve" over "Disapprove" says what the sign means, which makes the "0"
     between them redundant, so ``finalize`` drops that tick's label (its rule
     still runs the full width) and seats both names flush with the y-label
-    column's outer edge. Call BEFORE ``finalize``.
+    column's outer edge.
+
+    Call BEFORE ``finalize``. With ``y_labels="ticks"`` the number stays and
+    the names sit inside the axes at its right edge.
 
     Args:
         above, below: Names for the values over and under the baseline.
